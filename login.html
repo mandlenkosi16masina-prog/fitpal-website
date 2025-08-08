@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FitPal User Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .error { color: red; font-size: 0.875rem; margin-top: 0.25rem; }
+  </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+
+  <div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-md">
+    <h1 class="text-2xl font-bold text-center text-green-600 mb-6">FitPal User Login</h1>
+    
+    <form id="userLoginForm">
+      <label class="block mb-2 text-sm font-medium text-gray-700">Email</label>
+      <input type="email" id="userEmail" class="w-full p-2 border rounded mb-4" placeholder="you@example.com" required />
+
+      <label class="block mb-2 text-sm font-medium text-gray-700">Password</label>
+      <input type="password" id="userPassword" class="w-full p-2 border rounded mb-2" placeholder="••••••••" required />
+
+      <div id="userErrorMsg" class="error hidden">Invalid credentials. Please try again.</div>
+
+      <button type="submit" class="w-full bg-green-600 text-white py-2 mt-4 rounded hover:bg-green-700">Login</button>
+
+      <p class="mt-4 text-sm text-center text-gray-600">
+        Don’t have an account?
+        <a href="register.html" class="text-green-600 hover:underline">Sign up</a>
+      </p>
+    </form>
+  </div>
+
+  <script>
+    const userLoginForm = document.getElementById("userLoginForm");
+    const userErrorMsg = document.getElementById("userErrorMsg");
+
+    // Fake credentials for demonstration
+    const USER_EMAIL = "user@fitpal.com";
+    const USER_PASSWORD = "fit12345";
+
+    document.getElementById("userLoginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const email = document.getElementById("userEmail").value.trim();
+      const password = document.getElementById("userPassword").value.trim();
+
+      if (email === USER_EMAIL && password === USER_PASSWORD) {
+        localStorage.setItem("fitpalUserLoggedIn", "true");
+        window.location.href = "dashboard.html";
+      } else {
+          document.getElementById("userErrorMsg").classList.remove("hidden");
+      }
+
+    });
+  </script>
+
+</body>
+</html>
